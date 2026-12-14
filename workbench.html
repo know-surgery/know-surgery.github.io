@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="description" content="Review a Know-Surgery recipe, replay recorded predictions and audit side effects. Connect your own WebUI to run live updates.">
+  <title>Interactive Workbench Preview · Know-Surgery</title>
+  <link rel="icon" href="./assets/know-surgery-mark.png">
+  <link rel="stylesheet" href="./styles/shared.css">
+  <link rel="stylesheet" href="./styles/workbench.css">
+</head>
+<body>
+  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 3.2 4.8 4.9M3 21l5.4-1.2L21 7.1a2 2 0 0 0 0-2.8L19.7 3a2 2 0 0 0-2.8 0L4.2 15.6 3 21zm1.5-5.4 3.9 4"/></symbol>
+    <symbol id="i-inject" viewBox="0 0 24 24"><path d="m4 16 10-10 4 4L8 20H4zm-2 6 2-2m8-16 8 8m-4-4 4-4m-2-2 4 4M9 11l1.8 1.8M6.5 13.5l1.8 1.8"/></symbol>
+    <symbol id="i-unlearn" viewBox="0 0 24 24"><path d="M7.3 20.8 2.8 16a2 2 0 0 1 0-2.8L13.2 2.8a2 2 0 0 1 2.8 0L21 8a2 2 0 0 1 0 2.8l-10 10M7 9l8 8m-8 4h15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-drift" viewBox="0 0 24 24"><path d="M10.4 4a1.8 1.8 0 0 1 3.2 0l8.5 15a1.8 1.8 0 0 1-1.6 2.5h-17A1.8 1.8 0 0 1 2 19L10.4 4Zm1.6 5v5m0 3.4v.1"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 4.5 3-4.5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 8 4-4a4.25 4.25 0 1 1 6 6l-4 4m-2 2-4 4a4.25 4.25 0 1 1-6-6l4-4m0 6 8-8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="bar">
+    <nav class="wrap" aria-label="Project">
+      <a class="brand" href="./index.html"><img src="./assets/know-surgery-mark.png" alt="" width="40" height="40">Know-Surgery</a>
+      <a class="home" href="./index.html"><svg aria-hidden="true"><use href="#i-left"/></svg>Back to homepage</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="intro">
+      <h1>Workbench</h1>
+      <nav class="modes" aria-label="Workbench mode">
+        <a data-mode="preview" href="#preview" aria-controls="recordings">
+          <svg aria-hidden="true"><use href="#i-view"/></svg>Interactive Preview
+        </a>
+        <a data-mode="connect" href="#connect" aria-controls="connection">
+          <svg aria-hidden="true"><use href="#i-link"/></svg>Connect Live GUI
+        </a>
+      </nav>
+      <p id="context">Browser preview replays hardware-verified recordings. Connect a local or remote backend to edit live weights.</p>
+    </div>
+
+    <div id="recordings" aria-label="Interactive Workbench Preview" role="region">
+      <section class="setup paper" aria-label="Recipe configuration">
+        <h2 id="choose-operation"><span class="num">1</span>Operation</h2>
+        <div class="operations" role="group" aria-labelledby="choose-operation">
+          <button data-operation="edit"><svg aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+          <button data-operation="inject"><svg aria-hidden="true"><use href="#i-inject"/></svg>Inject</button>
+          <button data-operation="unlearn"><svg aria-hidden="true"><use href="#i-unlearn"/></svg>Unlearn</button>
+        </div>
+        <div class="about" aria-live="polite">
+          <p id="definition"></p>
+          <p id="mechanism"></p>
+        </div>
+
+        <h2 id="choose-recipe"><span class="num">2</span>Recipe</h2>
+        <div id="recipes" role="group" aria-labelledby="choose-recipe"></div>
+        <dl class="identity" aria-live="polite">
+          <dt>Model</dt><dd id="model"></dd>
+          <dt>Dataset</dt><dd id="dataset"></dd>
+        </dl>
+      </section>
+
+      <section class="console" id="review" aria-label="Verification">
+        <div class="phases" role="group" aria-label="Verification steps">
+          <button id="phase-review" aria-controls="preflight" aria-pressed="true"><span class="num">3</span>Preflight review</button>
+          <button id="phase-results" aria-controls="audit" aria-pressed="false" disabled><span class="num">4</span>Results &amp; probes</button>
+        </div>
+        <div id="preflight" class="panel">
+          <div class="inspection">
+            <h3>Update target</h3>
+            <p id="target"></p>
+            <h3 id="questions">Verification probes</h3>
+            <dl id="probe-list" aria-labelledby="questions"></dl>
+          </div>
+          <div class="command">
+            <div class="action-row">
+              <h3><svg aria-hidden="true"><use href="#i-terminal"/></svg>Preflight command</h3>
+              <button class="copy" id="copy-preflight" aria-label="Copy preflight command"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+            </div>
+            <pre tabindex="0"><code id="preflight-code"></code></pre>
+            <p>For a live run, check the resolved model, layers and data before approving the <code>review_hash</code> returned by your backend.</p>
+          </div>
+          <button class="primary" id="approve">
+            <svg aria-hidden="true"><use href="#i-play"/></svg>Approve Preflight &amp; Run Recorded Verification
+          </button>
+        </div>
+
+        <div id="audit" class="panel" hidden>
+          <div id="probe-buttons" role="group" aria-label="Recorded probes"></div>
+          <div aria-live="polite" aria-atomic="true" id="answers">
+            <div class="action-row">
+              <h3>Prompt</h3>
+              <span id="verdict"></span>
+            </div>
+            <p id="prompt"></p>
+            <div class="compare">
+              <div><h3>Before</h3><p id="before"></p></div>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              <div><h3>After</h3><p id="after"></p></div>
+            </div>
+          </div>
+          <div class="delta">
+            <h3>What changed in the model</h3>
+            <p id="delta"></p>
+            <p>Model predictions may be counterfactual. Recorded excerpts may omit later text.</p>
+          </div>
+          <div class="reproduce">
+            <details id="commands">
+              <summary>Reproduction steps</summary>
+              <p id="repro-note"></p>
+              <pre tabindex="0"><code id="repro-code"></code></pre>
+            </details>
+            <button id="copy-repro" class="copy"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy reproduction command</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="connection" aria-label="Connect Your Own Live GUI" hidden>
+      <form class="paper" novalidate>
+        <div class="action-row">
+          <label for="gui-url">WebUI address</label>
+          <button type="button" id="local-address">Use local address</button>
+        </div>
+        <div class="address">
+          <input type="url" required id="gui-url" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="url-error" inputmode="url">
+          <button class="primary" id="open-live" type="submit">Open Live GUI<svg aria-hidden="true"><use href="#i-out"/></svg></button>
+        </div>
+        <p id="url-error" role="alert"></p>
+        <a id="hosted" target="_blank" rel="noopener noreferrer" hidden>Open the configured WebUI<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </form>
+      <div class="launch">
+        <div>
+          <h2>Start your WebUI</h2>
+          <p>Run from the cloned repository root. <span id="startup-hint"></span></p>
+          <div class="references">
+            <a href="./index.html#quickstart">Quickstart<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a id="repo" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <h3>Set a public default</h3>
+          <p>In <code>site-config.js</code>, set <code>liveWorkbenchUrl</code> to your public WebUI or Hugging Face Space URL. The homepage launch buttons will open that address.</p>
+        </div>
+        <section class="console" aria-label="WebUI startup commands">
+          <div class="command-bar">
+            <div id="startup-choices" role="group" aria-label="Startup instructions"></div>
+            <button class="copy" id="copy-startup" aria-label="Copy startup commands"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+          </div>
+          <pre tabindex="0"><code id="startup-code"></code></pre>
+        </section>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to use the interactive workbench. <a href="./index.html">Return to Know-Surgery</a>.</noscript>
+  </main>
+  <script src="./site-config.js"></script>
+  <script src="./data/know-surgery-data.js"></script>
+  <script src="./scripts/shared.js"></script>
+  <script src="./scripts/workbench.js"></script>
+</body>
+</html>
