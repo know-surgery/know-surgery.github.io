@@ -16,10 +16,10 @@
     );
     $('.a-stats').innerHTML = KS.stats.map(([count, label]) =>
       `<div><dt>${label}</dt><dd>${count}</dd></div>`).join('');
-    $('.a-authors').innerHTML = KS.authors.map(author => `<span>${author}</span>`).join(', ');
+    $('#a-names').innerHTML = KS.authors.map(author => `<span>${author}</span>`).join(' ');
     $('.a-team').innerHTML = `
       <h3 lang="en">${KS.title}</h3>
-      <p>${KS.authors.map(author => `<span>${author}<sup>1,2</sup></span>`).join(', ')}</p>
+      <p class="a-team-names">${KS.authors.map(author => `<span>${author}<sup>1,2</sup></span>`).join(' ')}</p>
       ${KS.affiliations.map((line, index) => `<p><sup>${index + 1}</sup> ${line}</p>`).join('')}
       <p><a href="mailto:${KS.emails[0]}">${KS.emails[0]}</a> &nbsp; ${KS.emails[1]}</p>`;
   }

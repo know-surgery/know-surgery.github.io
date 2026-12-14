@@ -114,6 +114,7 @@ window.KSChinese = (() => {
   const chapters = ['研究动机与系统架构','五个工作台视图与预检','逐例检查副作用与对比模型','Codex 技能与 VS Code'];
   return {
     ...source, cases:localizedCases, benchmarks,
+    authors:['刘明轩','曹鹏飞','金卓然','刘康','赵军'],
     operations:source.operations.map(op=>({...op,...operations[op.id]})),
     affiliations:['中国科学院自动化研究所，复杂系统认知与决策智能重点实验室，中国北京','中国科学院大学人工智能学院，中国北京'],
     stats:source.stats.map(([n],i)=>[n,['模型','算法','评测基准','智能体技能'][i]]),
