@@ -1,0 +1,72 @@
+/* One switch in both headers. Its label names the destination language. */
+.ks-lang{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+  height:36px;min-width:70px;padding:0 10px;border:1px solid #d6d2e1;border-radius:8px;
+  background:#ffffffab;color:#423a58;white-space:nowrap;
+  font:550 14px/1 var(--sans);transition:background-color .16s,border-color .16s,color .16s
+}
+.ks-lang:hover,.ks-lang:focus-visible{color:var(--hover);border-color:#aa96eb;background:var(--soft)}
+.ks-lang svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+.a-right{gap:16px}
+.bar .ks-lang{margin-left:auto}
+.bar .home{margin-left:10px}
+.a-prompt>span{flex:none}
+.a-prompt>div{min-width:0}
+@container (width < 448px){
+  .a-prompt>div{display:inline}
+}
+.ks-gloss{font:400 14px/1.55 var(--sans);color:#cfc4e1;margin-top:4px}
+#probe-list .ks-gloss{font-size:13px;margin-top:2px}
+:root[lang=zh-CN]{
+  --sans:"IBM Plex Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --serif:Newsreader,"Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong","Noto Sans CJK SC",serif
+}
+html[lang=zh-CN] :is(.a-section h2,.a-section h3,.intro h1,.launch h2){
+  letter-spacing:0;line-height:1.28;font-weight:600
+}
+html[lang=zh-CN] :is(.a-section h2,.intro h1){font-size:clamp(30px,3.1vw,43px)}
+html[lang=zh-CN] .a-section h3{font-size:clamp(22px,2vw,28px)}
+html[lang=zh-CN] .a-team h3{font:500 25px/1.3 var(--serif);letter-spacing:-.01em}
+html[lang=zh-CN] .a-intro p{line-height:1.65;font-size:clamp(17px,1.42vw,21px);text-wrap:pretty}
+html[lang=zh-CN] :is(.a-heading p,.a-subhead p,.a-operation p,.a-change,.about,.delta p,#context){line-height:1.72}
+html[lang=zh-CN] .a-identity h3{letter-spacing:0;line-height:1.35}
+html[lang=zh-CN] .a-resources a{padding-inline:9px}
+html[lang=zh-CN] .ks-take{font:500 clamp(16px,1.5vw,20px)/1.7 var(--sans)}
+html[lang=zh-CN] .ks-table thead th{white-space:nowrap}
+html[lang=zh-CN] .a-identity #a-model{line-height:1.6}
+html[lang=zh-CN] .ks-gloss{display:block}
+@media(min-width:1081px) and (max-width:1240px){
+  .a-right{gap:10px}
+  .a-right [data-repo] span{display:none}
+  .a-nav nav{gap:17px}
+}
+@media(max-width:680px){
+  .a-right [data-repo]{display:none}
+  .a-right{gap:7px}
+  .bar .home{margin-left:0}
+  .bar nav{gap:9px}
+  .bar .brand{gap:4px}
+  .ks-lang{height:35px;min-width:59px;padding:0 6px;gap:4px;font-size:13px}
+  .ks-lang svg{width:15px;height:15px}
+  html[lang=zh-CN] .a-intro p{font-size:16px;line-height:1.56}
+  html[lang=zh-CN] .a-team h3{font-size:22px}
+}
+@media(max-width:445px){
+  .ks-prefix{display:none}
+  .ks-lang svg{display:none}
+  .ks-lang{min-width:42px}
+  .a-right{gap:5px}
+  .a-nav .a-brand{font-size:17px;gap:4px}
+  .a-nav .a-btn.a-small{padding-inline:7px;font-size:12px}
+  .bar nav{gap:6px}
+  .bar .brand{font-size:18px}
+  .bar .home{font-size:12px}
+}
+@media(max-width:370px){
+  .a-nav .a-brand,.bar .brand{font-size:15px;gap:2px}
+  .a-nav .a-brand img,.bar .brand img{width:25px;height:25px}
+  .a-nav .a-right{gap:4px}
+  .a-nav .a-btn.a-small{padding-inline:6px}
+  #a-menu-toggle{width:26px}
+  .bar nav .home svg{display:none}
+}

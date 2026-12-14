@@ -1,5 +1,7 @@
 (() => {
-  const { KS } = window;
+  const locale=window.KSLocale;
+  const {t}=locale;
+  let KS=locale.data;
   const $ = selector => document.querySelector(selector);
   const all = selector => Array.from(document.querySelectorAll(selector));
   const icon = id => `<svg class="ai" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -7,16 +9,20 @@
   all('[data-repo]').forEach(link => link.href = KS.github);
   $('[data-video-link]').href = KS.video;
   $('#a-license').href = KS.license;
-  $('#a-configs').textContent = KS.datasetConfigs;
-  $('#a-bench-count').textContent = KS.stats[2][0];
-  $('.a-stats').innerHTML = KS.stats.map(([count, label]) =>
-    `<div><dt>${label}</dt><dd>${count}</dd></div>`).join('');
-  $('.a-authors').innerHTML = KS.authors.map(author => `<span>${author}</span>`).join(', ');
-  $('.a-team').innerHTML = `
-    <h3>${KS.title}</h3>
-    <p>${KS.authors.map(author => `<span>${author}<sup>1,2</sup></span>`).join(', ')}</p>
-    ${KS.affiliations.map((line, index) => `<p><sup>${index + 1}</sup> ${line}</p>`).join('')}
-    <p><a href="mailto:${KS.emails[0]}">${KS.emails[0]}</a> &nbsp; ${KS.emails[1]}</p>`;
+  function information() {
+    $('#a-coverage').textContent = t(
+      `The workbench offers ${KS.datasetConfigs} dataset configurations across ${KS.stats[2][0]} benchmarks. Each operation pairs a model update with its own evaluation.`,
+      `工作台为 ${KS.stats[2][0]} 个评测基准提供 ${KS.datasetConfigs} 套数据配置。每种知识更新操作都有对应的评测方法。`
+    );
+    $('.a-stats').innerHTML = KS.stats.map(([count, label]) =>
+      `<div><dt>${label}</dt><dd>${count}</dd></div>`).join('');
+    $('.a-authors').innerHTML = KS.authors.map(author => `<span>${author}</span>`).join(', ');
+    $('.a-team').innerHTML = `
+      <h3 lang="en">${KS.title}</h3>
+      <p>${KS.authors.map(author => `<span>${author}<sup>1,2</sup></span>`).join(', ')}</p>
+      ${KS.affiliations.map((line, index) => `<p><sup>${index + 1}</sup> ${line}</p>`).join('')}
+      <p><a href="mailto:${KS.emails[0]}">${KS.emails[0]}</a> &nbsp; ${KS.emails[1]}</p>`;
+  }
 
   const menu = $('#a-menu-toggle');
   function setOpen(open) {
@@ -47,7 +53,7 @@
   const expand = $('#a-expand');
   const slot = $('.console-slot');
   function expandLabel(open) {
-    expand.title = open ? 'Close full view' : 'Expand console';
+    expand.title = open ? t('Close full view','退出全屏') : t('Expand console','放大控制台');
     expand.setAttribute('aria-label', expand.title);
     expand.innerHTML = icon(open ? 'close' : 'expand');
   }
@@ -71,30 +77,33 @@
     expand.focus({preventScroll: true});
   });
 
-  const operations = new Map(KS.operations.map(operation => [operation.id, operation]));
-  const route = item => './workbench.html?op=' + item.op + '&recipe=' + item.id;
+
+  const route = item => locale.link('./workbench.html?op=' + item.op + '&recipe=' + item.id);
   const recipes = $('#a-recipes');
   const probes = $('#a-probes');
   const preview = $('#a-preview');
   const status = $('#a-status-text');
   const command = $('#a-command');
-  let current;
+  let current, activeProbe=0, activeView=0;
 
   function selectProbe(index) {
+    activeProbe=index;
     const probe = current.probes[index];
     const changed = probe.status === 'drift';
     const labels = {
-      stable: 'Preserved',
-      drift: 'Drift',
-      suppressed: 'Suppressed',
-      target: current.op === 'inject' ? 'Acquired' : probe.label === 'Rephrase' ? 'Generalized' : 'Target met'
+      stable: t('Preserved','保持不变'),
+      drift: t('Drift','发生偏移'),
+      suppressed: t('Suppressed','已抑制'),
+      target: current.op === 'inject' ? t('Acquired','已习得') : window.KS.cases[current.id].probes[index].label === 'Rephrase' ? t('Generalized','泛化成功') : t('Target met','达到目标')
     };
-    const before = probe.before ?? 'N/A (not recorded)';
+    const before = probe.before ?? t('N/A (not recorded)','N/A（未记录）');
     const longest = Math.max(before.length, probe.after.length);
     const comparison = $('.a-comparison');
     comparison.classList.toggle('a-warning', changed);
     comparison.dataset.length = longest > 52 ? 'long' : longest > 12 ? 'medium' : 'short';
     $('#a-prompt').textContent = probe.prompt;
+    locale.gloss($('#a-gloss'),probe);
+    $('#a-before').lang=probe.before?'en':document.documentElement.lang;
     $('#a-before').textContent = before;
     $('#a-after').textContent = probe.after;
     status.innerHTML = icon(changed ? 'drift' : 'check') + labels[probe.status];
@@ -108,13 +117,13 @@
     command.hidden = !show;
     $('.a-results').hidden = show;
     preview.setAttribute('aria-expanded', String(show));
-    preview.innerHTML = show ? icon('swap') + 'Before vs After' : icon('terminal') + '--preflight';
+    preview.innerHTML = show ? icon('swap') + t('Before vs After','对比回答') : icon('terminal') + '--preflight';
   }
 
-  function chooseCase(id) {
+  function chooseCase(id, keepState=false) {
     const item = KS.cases[id];
-    const operation = operations.get(item.op);
-    if (current?.op !== item.op) {
+    const operation = KS.operations.find(op=>op.id===item.op);
+    if (keepState || current?.op !== item.op) {
       $('#a-definition').textContent = operation.definition;
       recipes.innerHTML = operation.recipes.map(recipe =>
         `<button data-recipe="${recipe}">${KS.cases[recipe].method}</button>`).join('');
@@ -135,8 +144,8 @@
       return `<button data-probe="${i}" class="${drift ? 'a-warning' : ''}">
         ${probe.label}${icon(drift ? 'drift' : 'check')}</button>`;
     }).join('');
-    selectProbe(['counterfact','toy'].includes(id) ? 1 : 0);
-    showPreflight(false);
+    selectProbe(keepState ? activeProbe : (['counterfact','toy'].includes(id) ? 1 : 0));
+    showPreflight(keepState && !command.hidden);
   }
 
   all('.a-cases [data-case]').forEach(button => button.addEventListener('click', () => chooseCase(button.dataset.case)));
@@ -152,39 +161,51 @@
   command.querySelector('button').addEventListener('click', event => {
     KSUI.copy(event.currentTarget, current.preflight);
   });
-  chooseCase('eiffel');
+  function operationCards() {
+    $('#a-operations').innerHTML = KS.operations.map(op => {
+      const item = KS.cases[op.recipes[0]];
+      return `<article class="a-operation">
+        <h3>${icon(op.id)}${op.name}</h3>
+        <p><strong>${t('What it does','更新目标')}</strong>${op.definition}</p>
+        <p><strong>${t('Before → After','更新前 → 更新后')}</strong>${item.probes[0].before} → ${item.probes[0].after}</p>
+        <p><strong>${t('Side-effect check','副作用检查')}</strong>${op.check}</p>
+        <p class="a-methods"><strong>${t('Text · Image–Text','文本 · 图文')} &nbsp;·&nbsp; ${op.count} ${t('algorithms','种算法')}</strong>${op.methods}</p>
+        <div class="a-card-links">
+          <a href="#console" data-example="${item.id}">${t('Try in console','在控制台试用')}</a>
+          <a href="${route(item)}">${t('Open in Workbench','在工作台中打开')} ${icon('arrow')}</a>
+        </div>
+      </article>`;
+    }).join('');
+    all('[data-example]').forEach(link => link.addEventListener('click', () => {
+      chooseCase(link.dataset.example);
+      $('.a-cases [aria-pressed=true]').focus({preventScroll: true});
+    }));
 
-  $('#a-operations').innerHTML = KS.operations.map(op => {
-    const item = KS.cases[op.recipes[0]];
-    return `<article class="a-operation">
-      <h3>${icon(op.id)}${op.name}</h3>
-      <p><strong>What it does</strong>${op.definition}</p>
-      <p><strong>Before → After</strong>${item.probes[0].before} → ${item.probes[0].after}</p>
-      <p><strong>Side-effect check</strong>${op.check}</p>
-      <p class="a-methods"><strong>Text &nbsp;·&nbsp; Image–Text &nbsp;·&nbsp; ${op.count} algorithms</strong>${op.methods}</p>
-      <div class="a-card-links">
-        <a href="#console" data-example="${item.id}">Try in console</a>
-        <a href="${route(item)}">Open in Workbench ${icon('arrow')}</a>
-      </div>
-    </article>`;
-  }).join('');
-  all('[data-example]').forEach(link => link.addEventListener('click', () => {
-    chooseCase(link.dataset.example);
-    $('.a-cases [aria-pressed=true]').focus({preventScroll: true});
-  }));
+    $('.a-view-tabs').innerHTML = KS.views.map((view, i) =>
+      `<button data-view="${i}">${view.name}</button>`).join('');
 
-  $('.a-view-tabs').innerHTML = KS.views.map((view, i) =>
-    `<button data-view="${i}">${view.name}</button>`).join('');
-  function showView(index) {
+    all('[data-view]').forEach((tab,index)=>tab.addEventListener('click',()=>showView(index)));
+  }
+
+  function showView(index, reset=true) {
+    activeView=index;
     const view = KS.views[index];
     const image = $('.a-view img');
     image.alt = view.name + ' · ' + view.caption;
-    image.setAttribute('aria-label', 'Enlarge ' + view.name + ' view');
-    $('.a-shot').scrollTop = 0;
-    image.src = view.image;
+    image.setAttribute('aria-label', t('Enlarge ' + view.name + ' view', '放大“' + view.name + '”截图'));
+    if (reset) $('.a-shot').scrollTop = 0;
+    if (image.getAttribute('src')!==view.image) image.src = view.image;
     $('#a-caption').textContent = view.caption;
     all('[data-view]').forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
   }
-  all('[data-view]').forEach((tab, index) => tab.addEventListener('click', () => showView(index)));
-  showView(0);
+  function localize() {
+    KS=locale.data;
+    information();
+    operationCards();
+    chooseCase(current?.id || 'eiffel',Boolean(current));
+    showView(activeView,false);
+    expandLabel(overlay.open);
+  }
+  locale.onChange(localize);
+  localize();
 })();

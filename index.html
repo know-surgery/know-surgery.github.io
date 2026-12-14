@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5f2">
-  <meta name="description" content="Explore knowledge injection, editing and unlearning in language and vision-language models. Compare predictions and inspect the commands behind each case.">
-  <title>Know-Surgery · Knowledge injection, editing and unlearning</title>
+  <meta name="description" data-zh-content="在 Know-Surgery 中体验大语言模型和视觉语言模型的知识注入、编辑与遗忘。对照实测回答，查看复现实验的命令。" content="Explore knowledge injection, editing and unlearning in language and vision-language models. Compare predictions and inspect the commands behind each case.">
+  <title data-zh="Know-Surgery · 知识注入、编辑与遗忘">Know-Surgery · Knowledge injection, editing and unlearning</title>
   <link rel="icon" href="./assets/know-surgery-mark.png">
   <link rel="stylesheet" href="./styles/shared.css">
   <link rel="stylesheet" href="./styles/home.css">
   <link rel="stylesheet" href="./styles/home-console.css">
+  <link rel="stylesheet" href="./styles/language.css">
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -35,22 +36,26 @@
       <path fill="currentColor" stroke="none" d="M12 1C5.9 1 1 6 1 12.2a11.2 11.2 0 0 0 7.5 10.6c.55.1.75-.25.75-.53v-2.1c-3.06.67-3.7-1.33-3.7-1.33-.5-1.3-1.22-1.64-1.22-1.64-1-.7.08-.69.08-.69 1.1.08 1.69 1.16 1.69 1.16.98 1.7 2.57 1.21 3.2.93.1-.72.38-1.21.7-1.48-2.45-.29-5.02-1.25-5.02-5.54 0-1.22.43-2.22 1.13-3-.11-.29-.49-1.43.11-2.97 0 0 .93-.3 3.03 1.15a10 10 0 0 1 5.5 0c2.1-1.45 3.03-1.15 3.03-1.15.6 1.54.22 2.68.11 2.97a4.3 4.3 0 0 1 1.13 3c0 4.3-2.58 5.24-5.04 5.53.4.35.75 1.03.75 2.09v3.07c0 .29.2.64.77.53A11.2 11.2 0 0 0 23 12.2C23 6 18.1 1 12 1Z"/>
     </symbol>
   </svg>
-  <a class="a-skip" href="#main">Skip to content</a>
+  <a class="a-skip" href="#main" data-zh="跳至正文">Skip to content</a>
   <header class="a-top">
     <div class="a-wrap a-nav">
       <a class="a-brand" href="#top"><img src="./assets/know-surgery-mark.png" alt="" width="40" height="40">Know-Surgery</a>
-      <nav id="a-menu" aria-label="Page sections">
-        <a href="#demo">Demo</a>
-        <a href="#operations">Operations</a>
-        <a href="#workbench">Workbench</a>
-        <a href="#skills">Skills</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#cite">Cite</a>
+      <nav id="a-menu" aria-label="Page sections" data-zh-aria-label="页面导航">
+        <a href="#demo" data-zh="演示">Demo</a>
+        <a href="#operations" data-zh="知识更新">Operations</a>
+        <a href="#workbench" data-zh="工作台">Workbench</a>
+        <a href="#skills" data-zh="智能体技能">Skills</a>
+        <a href="#benchmarks" data-zh="基准评测">Benchmarks</a>
+        <a href="#cite" data-zh="引用">Cite</a>
       </nav>
       <div class="a-right">
         <a data-repo target="_blank" rel="noopener" aria-label="GitHub"><svg class="ai" aria-hidden="true"><use href="#i-repo"/></svg><span>GitHub</span></a>
-        <a class="a-btn a-small" data-launch href="./workbench.html">Launch Workbench <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <button id="a-menu-toggle" aria-label="Menu" aria-controls="a-menu" aria-expanded="false"><svg class="ai" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button type="button" class="ks-lang" title="切换到中文" aria-label="切换到中文" lang="zh-CN" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>
+          <span>中文</span>
+        </button>
+        <a class="a-btn a-small" data-launch href="./workbench.html"><span data-zh="进入工作台"><span class="ks-prefix" data-zh="">Launch </span>Workbench</span> <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button id="a-menu-toggle" aria-label="Menu" data-zh-aria-label="菜单" aria-controls="a-menu" aria-expanded="false"><svg class="ai" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
@@ -58,78 +63,78 @@
     <div class="a-wrap a-hero">
       <div class="a-intro">
         <h1>Know-Surgery</h1>
-        <p>An agent-ready workbench for knowledge injection, editing, and unlearning in LLMs and VLMs.</p>
+        <p data-zh="面向大语言模型与视觉语言模型的知识更新工作台。与智能体协作，完成知识注入、编辑和遗忘。">An agent-ready workbench for knowledge injection, editing, and unlearning in LLMs and VLMs.</p>
         <div class="a-actions">
-          <a href="./workbench.html" class="a-btn a-launch" data-launch>Launch Workbench <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="#demo" class="a-btn a-watch"><svg class="ai" aria-hidden="true"><use href="#i-play"/></svg> Watch 2.5m Demo</a>
+          <a href="./workbench.html" class="a-btn a-launch" data-launch data-zh="进入工作台">Launch Workbench <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#demo" class="a-btn a-watch" data-zh="观看 2 分半演示"><svg class="ai" aria-hidden="true"><use href="#i-play"/></svg> Watch 2.5m Demo</a>
         </div>
       </div>
 
       <div class="console-slot">
-        <section class="a-console" aria-label="Interactive surgery console" id="console">
+        <section class="a-console" aria-label="Interactive surgery console" data-zh-aria-label="交互式知识更新控制台" id="console">
           <header class="a-window">
             <span aria-hidden="true" class="a-lights"><i></i><i></i><i></i></span>
-            <h2><span>Surgery console <i aria-hidden="true">·</i> </span>Recorded predictions</h2>
+            <h2 data-zh="模型实测记录"><span data-zh="知识更新控制台">Surgery console <i aria-hidden="true">·</i> </span>Recorded predictions</h2>
             <button id="a-expand" aria-label="Expand console" title="Expand console"><svg class="ai" aria-hidden="true"><use href="#i-expand"/></svg></button>
           </header>
-          <div class="a-cases" role="group" aria-label="Select an operation">
-            <button data-operation="edit" data-case="eiffel" aria-pressed="true"><svg class="ai" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
-            <button data-operation="inject" data-case="inject" aria-pressed="false"><svg class="ai" aria-hidden="true"><use href="#i-inject"/></svg>Inject</button>
-            <button data-operation="unlearn" data-case="unlearn" aria-pressed="false"><svg class="ai" aria-hidden="true"><use href="#i-unlearn"/></svg>Unlearn</button>
+          <div class="a-cases" role="group" aria-label="Select an operation" data-zh-aria-label="选择操作">
+            <button data-operation="edit" data-case="eiffel" aria-pressed="true" data-zh="编辑"><svg class="ai" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+            <button data-operation="inject" data-case="inject" aria-pressed="false" data-zh="注入"><svg class="ai" aria-hidden="true"><use href="#i-inject"/></svg>Inject</button>
+            <button data-operation="unlearn" data-case="unlearn" aria-pressed="false" data-zh="遗忘"><svg class="ai" aria-hidden="true"><use href="#i-unlearn"/></svg>Unlearn</button>
           </div>
           <p id="a-definition"></p>
           <div class="a-case-file">
             <div class="a-identity">
               <h3 id="a-case-title"></h3>
-              <div id="a-recipes" role="group" aria-label="Select a method"></div>
+              <div id="a-recipes" role="group" aria-label="Select a method" data-zh-aria-label="选择方法"></div>
               <p id="a-model"></p>
             </div>
             <div class="a-results">
               <div id="a-readout" aria-live="polite" aria-atomic="true">
-                <div class="a-prompt"><span>Prompt</span> <p id="a-prompt"></p></div>
+                <div class="a-prompt"><span data-zh="提示词">Prompt</span> <div><p id="a-prompt" lang="en"></p><p id="a-gloss" class="ks-gloss" hidden></p></div></div>
                 <div class="a-comparison">
                   <div class="a-answer">
-                    <span>Before</span>
-                    <p id="a-before"></p>
+                    <span data-zh="更新前">Before</span>
+                    <p lang="en" id="a-before"></p>
                   </div>
                   <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg>
                   <div class="a-answer">
-                    <span>After <small id="a-status-text"></small></span>
-                    <p id="a-after"></p>
+                    <span data-zh="更新后">After <small id="a-status-text"></small></span>
+                    <p lang="en" id="a-after"></p>
                   </div>
                 </div>
               </div>
-              <div id="a-probes" role="group" aria-label="Select a probe"></div>
-              <p class="a-change"><strong>Model change</strong> <span id="a-delta"></span></p>
+              <div id="a-probes" role="group" aria-label="Select a probe" data-zh-aria-label="选择探针"></div>
+              <p class="a-change"><strong data-zh="模型变化">Model change</strong> <span id="a-delta"></span></p>
             </div>
             <div id="a-command" hidden>
-              <div><span>Preflight command</span><button>Copy command</button></div>
+              <div><span data-zh="预检命令">Preflight command</span><button data-zh="复制命令">Copy command</button></div>
               <pre><code></code></pre>
-              <p>Review the model, layers and data before passing the approved <code>review_hash</code> with <code>--reviewed-config</code>.</p>
+              <p><span data-zh="核对模型、目标层和数据后，将确认过的 ">Review the model, layers and data before passing the approved </span><code>review_hash</code><span data-zh=" 传给 "> with </span><code>--reviewed-config</code><span data-zh="。">.</span></p>
             </div>
           </div>
           <footer class="a-status">
             <button id="a-preview" aria-expanded="false" aria-controls="a-command"><svg class="ai" aria-hidden="true"><use href="#i-terminal"/></svg>--preflight</button>
-            <a id="a-open" href="./workbench.html?op=edit&amp;recipe=eiffel">Open in Workbench <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a id="a-open" href="./workbench.html?op=edit&amp;recipe=eiffel" data-zh="在工作台中打开">Open in Workbench <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </footer>
         </section>
-        <dialog id="a-expanded" aria-label="Surgery console"></dialog>
+        <dialog id="a-expanded" aria-label="Surgery console" data-zh-aria-label="知识更新控制台"></dialog>
       </div>
 
       <div class="a-more">
-        <nav class="a-resources" aria-label="Research resources">
-          <a href="#cite" title="Paper (Preprint)" aria-label="Paper (Preprint)"><svg class="ai" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
-          <a data-repo target="_blank" rel="noopener"><svg class="ai" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
-          <a href="#demo" data-video-link target="_blank" rel="noopener"><svg class="ai" aria-hidden="true"><use href="#i-video"/></svg>Screencast</a>
-          <a href="#directory"><svg class="ai" aria-hidden="true"><use href="#i-skills"/></svg>19 Skills</a>
-          <a href="#quickstart"><svg class="ai" aria-hidden="true"><use href="#i-terminal"/></svg>Quickstart</a>
+        <nav class="a-resources" aria-label="Research resources" data-zh-aria-label="研究资源">
+          <a href="#cite" title="Paper (Preprint)" data-zh-title="论文（预印本）" aria-label="Paper (Preprint)" data-zh-aria-label="论文（预印本）" data-zh="论文"><svg class="ai" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+          <a data-repo target="_blank" rel="noopener" data-zh="代码"><svg class="ai" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+          <a href="#demo" data-video-link target="_blank" rel="noopener" data-zh="演示视频"><svg class="ai" aria-hidden="true"><use href="#i-video"/></svg>Screencast</a>
+          <a href="#directory" data-zh="19 项技能"><svg class="ai" aria-hidden="true"><use href="#i-skills"/></svg>19 Skills</a>
+          <a href="#quickstart" data-zh="快速上手"><svg class="ai" aria-hidden="true"><use href="#i-terminal"/></svg>Quickstart</a>
           <a href="#cite"><svg class="ai" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</a>
         </nav>
-        <nav class="a-features" aria-label="Capabilities">
-          <a href="#operations"><strong>Unified</strong> 3 Operations</a>
-          <a href="#skills"><strong>Auditable</strong> <code>--preflight</code></a>
-          <a href="#console"><strong>Side-Effect</strong> Probing</a>
-          <a href="#directory"><strong>19 Agent</strong> Skills</a>
+        <nav class="a-features" aria-label="Capabilities" data-zh-aria-label="功能概览">
+          <a href="#operations" data-zh="三种操作"><strong data-zh="统一流程">Unified</strong> 3 Operations</a>
+          <a href="#skills"><strong data-zh="预检可复核">Auditable</strong> <code>--preflight</code></a>
+          <a href="#console" data-zh="探针检测"><strong data-zh="副作用">Side-Effect</strong> Probing</a>
+          <a href="#directory" data-zh="19 项技能"><strong data-zh="智能体">19 Agent</strong> Skills</a>
         </nav>
         <dl class="a-stats"></dl>
         <a class="a-authors" href="#cite"></a>
@@ -138,71 +143,71 @@
     </div>
 
     <section id="operations" class="a-section a-wrap">
-      <h2>Three ways to update knowledge</h2>
+      <h2 data-zh="三种知识更新方式">Three ways to update knowledge</h2>
       <div id="a-operations"></div>
       <div class="a-subhead">
-        <h3>System architecture</h3>
-        <p>The workbench offers <span id="a-configs"></span> dataset configurations across <span id="a-bench-count"></span> benchmarks. Each operation pairs a model update with its own evaluation.</p>
+        <h3 data-zh="系统架构">System architecture</h3>
+        <p id="a-coverage"></p>
       </div>
       <figure>
-        <img class="a-diagram" src="./assets/figure1.png" loading="lazy" width="2013" height="1126" alt="Know-Surgery architecture linking datasets, models, the update engine, evaluation and agents" data-zoom>
+        <img class="a-diagram" src="./assets/figure1.png" loading="lazy" width="2013" height="1126" alt="Know-Surgery architecture linking datasets, models, the update engine, evaluation and agents" data-zh-alt="Know-Surgery 架构图，展示数据集、模型、更新引擎、评测与智能体之间的关系" data-zoom>
       </figure>
-      <div class="a-subhead"><h3>Toolkit comparison</h3></div>
+      <div class="a-subhead"><h3 data-zh="工具对比">Toolkit comparison</h3></div>
       <div data-ks="toolkit"></div>
     </section>
 
     <section id="demo" class="a-section a-wrap">
-      <div class="a-heading"><h2>Watch the demo</h2><p>Follow a knowledge update from configuration to evaluation, or jump to a chapter.</p></div>
+      <div class="a-heading"><h2 data-zh="观看演示">Watch the demo</h2><p data-zh="从配置到评测，了解一次知识更新的全过程。也可以选择章节直接观看。">Follow a knowledge update from configuration to evaluation, or jump to a chapter.</p></div>
       <div data-ks="video"></div>
     </section>
 
     <section id="workbench" class="a-section a-wrap">
-      <div class="a-heading"><h2>Explore the workbench</h2><p>Explore five views of the bilingual WebUI. Scroll within a screenshot or select it to enlarge.</p></div>
-      <div class="a-view-tabs" role="group" aria-label="WebUI views"></div>
+      <div class="a-heading"><h2 data-zh="工作台导览">Explore the workbench</h2><p data-zh="浏览双语界面的五个视图。可在截图内滚动，也可点击放大。">Explore five views of the bilingual WebUI. Scroll within a screenshot or select it to enlarge.</p></div>
+      <div class="a-view-tabs" role="group" aria-label="WebUI views" data-zh-aria-label="工作台视图"></div>
       <figure class="a-view">
         <figcaption id="a-caption" aria-live="polite"></figcaption>
-        <div class="a-shot" role="region" tabindex="0" aria-label="Scrollable WebUI screenshot">
+        <div class="a-shot" role="region" tabindex="0" aria-label="Scrollable WebUI screenshot" data-zh-aria-label="可滚动的工作台截图">
           <img src="./assets/ui-workbench.png" width="1440" height="1373" alt="Workbench" loading="lazy" data-zoom>
         </div>
       </figure>
     </section>
 
     <section id="skills" class="a-section a-wrap">
-      <div class="a-heading"><h2>Working with coding agents</h2><p>Researchers and coding agents use the same commands and configuration checks.</p></div>
+      <div class="a-heading"><h2 data-zh="与编程智能体协作">Working with coding agents</h2><p data-zh="研究人员和编程智能体使用相同的命令，遵循相同的配置检查流程。">Researchers and coding agents use the same commands and configuration checks.</p></div>
       <div class="a-protocol">
         <div>
-          <h3>Review before running</h3>
+          <h3 data-zh="运行前的检查">Review before running</h3>
           <ol>
-            <li>Preview the resolved configuration.</li>
-            <li>Run the preflight checks.</li>
-            <li>Review the model, layers and data.</li>
-            <li>Pass the approved <code>review_hash</code> to run the same configuration.</li>
+            <li data-zh="预览解析后的配置。">Preview the resolved configuration.</li>
+            <li data-zh="运行预检。">Run the preflight checks.</li>
+            <li data-zh="核对模型、目标层和数据。">Review the model, layers and data.</li>
+            <li><span data-zh="传入确认过的 ">Pass the approved </span><code>review_hash</code><span data-zh="，按已核对的配置运行。"> to run the same configuration.</span></li>
           </ol>
         </div>
         <div data-ks="code"></div>
       </div>
       <div class="a-subhead">
-        <h3>Six end-to-end tasks</h3>
-        <p>With Skills, the agent completed all six tasks and used fewer tokens. Average elapsed time increased.</p>
+        <h3 data-zh="六项端到端任务">Six end-to-end tasks</h3>
+        <p data-zh="使用技能后，智能体完成了全部六项任务，消耗的词元更少，平均耗时有所增加。">With Skills, the agent completed all six tasks and used fewer tokens. Average elapsed time increased.</p>
       </div>
       <div data-ks="agent"></div>
-      <div class="a-subhead" id="directory"><h3>19 agent skills</h3></div>
+      <div class="a-subhead" id="directory"><h3 data-zh="19 项智能体技能">19 agent skills</h3></div>
       <div data-ks="skills"></div>
     </section>
 
     <section id="benchmarks" class="a-section a-wrap">
-      <div class="a-heading"><h2>Benchmarks</h2><p>Compare how much the models learn, change or forget with how much they retain.</p></div>
+      <div class="a-heading"><h2 data-zh="基准评测">Benchmarks</h2><p data-zh="对照各项指标，看看模型学到了什么、改写了什么、忘掉了什么，又保留了多少原有知识。">Compare how much the models learn, change or forget with how much they retain.</p></div>
       <div data-ks="benchmarks" data-bars></div>
     </section>
 
     <section id="quickstart" class="a-section a-wrap">
-      <div class="a-heading"><h2>Quickstart</h2><p>Install Know-Surgery, preview the Eiffel Tower recipe and launch the WebUI on your machine.</p></div>
+      <div class="a-heading"><h2 data-zh="快速上手">Quickstart</h2><p data-zh="在本机安装 Know-Surgery，预览埃菲尔铁塔示例的配置，然后启动图形界面。">Install Know-Surgery, preview the Eiffel Tower recipe and launch the WebUI on your machine.</p></div>
       <div data-ks="quickstart"></div>
-      <a class="a-connect" href="./workbench.html#connect">Connect to your live GUI <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="a-connect" href="./workbench.html#connect" data-zh="连接自己的工作台">Connect to your live GUI <svg class="ai" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
 
     <section id="cite" class="a-section a-wrap">
-      <h2>Team &amp; citation</h2>
+      <h2 data-zh="团队与引用">Team &amp; citation</h2>
       <div class="a-team"></div>
       <div data-ks="bibtex"></div>
     </section>
@@ -210,12 +215,15 @@
   <footer class="a-foot a-wrap">
     <a href="#top" class="a-brand"><img src="./assets/know-surgery-mark.png" width="34" height="34" alt="">Know-Surgery</a>
     <a data-repo target="_blank" rel="noopener">GitHub</a>
-    <a id="a-license" target="_blank" rel="noopener">MIT License</a>
-    <a href="#top" aria-label="Back to top"><svg class="ai" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <a id="a-license" target="_blank" rel="noopener" data-zh="MIT 许可证">MIT License</a>
+    <a href="#top" aria-label="Back to top" data-zh-aria-label="返回顶部"><svg class="ai" aria-hidden="true"><use href="#i-up"/></svg></a>
   </footer>
   <script src="./site-config.js"></script>
   <script src="./data/know-surgery-data.js"></script>
-  <script src="./scripts/shared.js"></script>
-  <script src="./scripts/home.js"></script>
+  <script src="./data/zh.js"></script>
+  <script src="./data/skills.js"></script>
+  <script src="./scripts/language.js"></script>
+  <script src="./scripts/shared.js?v=bi1"></script>
+  <script src="./scripts/home.js?v=bi1"></script>
 </body>
 </html>
