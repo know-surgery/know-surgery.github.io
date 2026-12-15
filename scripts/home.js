@@ -9,7 +9,30 @@
   all('[data-repo]').forEach(link => link.href = KS.github);
   $('[data-video-link]').href = KS.video;
   $('#a-license').href = KS.license;
+  function researchFinding() {
+    const panel = $('.a-finding');
+    if (!panel) return;
+    const bench = KS.benchmarks.zsre;
+    const row = bench.rows.find(([method]) => method === 'IKE');
+    const columns = window.KS.benchmarks.zsre.columns;
+    const metrics = ['Portability','Locality'].map(name=>columns.indexOf(name));
+    const methods = bench.rows.length;
+    const edits = bench.context.split(' · ')[0];
+    panel.innerHTML = `
+      <p class="a-study">${bench.name} · ${edits}</p>
+      <p>${t(
+        `Of the ${methods} editors we tested on ${bench.model}, IKE scored highest on related reasoning questions. It also changed answers to unrelated questions most often.`,
+        `我们在 ${bench.model} 上比较了 ${methods} 种编辑方法。IKE 在相关推理题上得分最高，也最常改变模型对无关问题的回答。`
+      )}</p>
+      <dl>${metrics.map(i=>`<div><dt>${bench.columns[i]}</dt><dd>${row[i]}%</dd></div>`).join('')}</dl>
+      <a href="#benchmarks">${t('Compare all methods','查看完整对比')} ${icon('arrow')}</a>`;
+    panel.querySelector('a').onclick = () => {
+      const tab = $('#benchmarks [data-benchmark="zsre"]');
+      if (tab?.getAttribute('aria-pressed') === 'false') tab.click();
+    };
+  }
   function information() {
+    researchFinding();
     $('#a-coverage').textContent = t(
       `The workbench offers ${KS.datasetConfigs} dataset configurations across ${KS.stats[2][0]} benchmarks. Each operation pairs a model update with its own evaluation.`,
       `工作台为 ${KS.stats[2][0]} 个评测基准提供 ${KS.datasetConfigs} 套数据配置。每种知识更新操作都有对应的评测方法。`

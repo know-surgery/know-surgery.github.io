@@ -8,7 +8,7 @@
   <title data-zh="Know-Surgery · 知识注入、编辑与遗忘">Know-Surgery · Knowledge injection, editing and unlearning</title>
   <link rel="icon" href="./assets/know-surgery-mark.png">
   <link rel="stylesheet" href="./styles/shared.css">
-  <link rel="stylesheet" href="./styles/home.css?v=team1">
+  <link rel="stylesheet" href="./styles/home.css?v=research1">
   <link rel="stylesheet" href="./styles/home-console.css">
   <link rel="stylesheet" href="./styles/language.css?v=team1">
 </head>
@@ -152,8 +152,14 @@
     </div>
 
     <section id="operations" class="a-section a-wrap">
-      <h2 data-zh="三种知识更新方式">Three ways to update knowledge</h2>
-      <p class="a-motivation" data-zh="模型部署后，仍需学习新知识、纠正过时信息，有时还要减弱敏感数据对回答的影响。现有工具多为单一任务设计，研究人员切换任务时往往要改写脚本、转换数据格式。我们为此开发了 Know-Surgery。三种操作共用模型加载和数据处理流程，并按各自的评测标准检验更新是否生效、原有能力是否保留。">After deployment, models still need to learn new facts, correct outdated information, and sometimes reduce the influence of sensitive data. Most tools focus on one task, so switching tasks often means adapting scripts and reformatting data. We built Know-Surgery so researchers can reuse the same model loading and data preparation steps across all three operations. Each operation has its own tests for what changed and what the model retained.</p>
+      <h2 data-zh="可控知识更新的三种路径">Controllable knowledge updates</h2>
+      <div class="a-motivation">
+        <div>
+          <p data-zh="大模型持续演化的核心挑战之一，是兼顾知识的可塑性与既有能力的稳定性。修订一项事实后，模型应能在不同语境中运用新知识，据此修正相关推理的结论，同时保留对无关问题的原有判断。">Continually updating a model requires balancing plasticity and stability. When a fact changes, the model should apply the revision across contexts and revise conclusions that depend on it. Its answers to unrelated questions should remain stable.</p>
+          <p data-zh=" 为系统研究这一权衡提供了统一的实验框架。面向大语言模型与视觉语言模型，工作台整合了知识注入、编辑与遗忘三类操作，并将更新算法与评测协议解耦。研究者可以从同一模型检查点出发，在相同的数据划分下开展对照实验。借助 19 项可复用技能，编程智能体还能协助研究者从汇总指标追溯到逐例预测，识别知识更新的非预期影响。"><strong>Know-Surgery</strong> brings knowledge injection, editing, and unlearning into a common framework for studying this trade-off in language and vision-language models. Separating update algorithms from evaluation protocols lets researchers compare methods using the same checkpoints and data splits. With 19 reusable skills, coding agents can help researchers trace aggregate results back to individual predictions and identify unintended effects.</p>
+        </div>
+        <aside class="a-finding" aria-label="Research finding" data-zh-aria-label="研究发现"></aside>
+      </div>
       <div id="a-operations"></div>
       <div class="a-subhead">
         <h3 data-zh="系统架构">System architecture</h3>
@@ -234,6 +240,6 @@
   <script src="./data/skills.js"></script>
   <script src="./scripts/language.js"></script>
   <script src="./scripts/shared.js?v=bi1"></script>
-  <script src="./scripts/home.js?v=team1"></script>
+  <script src="./scripts/home.js?v=research1"></script>
 </body>
 </html>
